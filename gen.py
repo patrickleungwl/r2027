@@ -232,7 +232,7 @@ def gen_pdf(docs):
                 pdf.set_font("AnonymousPro", "B", size=11)
                 pdf.cell(0, section_line_height, row[3:])
             elif row.startswith("### "):
-                pdf.set_font("AnonymousPro", size=11)
+                pdf.set_font("AnonymousPro", "U", size=11)
                 pdf.cell(0, section_line_height, row[4:])
             elif row.startswith("["):
                 pdf.set_font("AnonymousPro", size=8)
