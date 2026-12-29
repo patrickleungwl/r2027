@@ -136,6 +136,12 @@ The MD publisher and strategies should run on the same NUMA node.
 Only the most latency sensitive strategies need this setup. 
 Less sensitive strategies can run on separate NUMA nodes. 
 
+There can also be multiple ring buffers.  The MD just update 8 ring buffers
+for example- and that lowers the coherence traffic by 8.  Distribute the 
+strategy consumers across the 8 ring buffers.
+
+
+
 
 
 
