@@ -190,7 +190,7 @@ def gen_anki(docs):
 
 
 
-def gen_pdf(docs):
+def gen_pdf(docs, cpps):
     # FPDF ctr
     # orientation = portrait, landscape
     # format = A4, A5, A3, letter, legal
@@ -247,6 +247,25 @@ def gen_pdf(docs):
                 print_line(pdf, left_margin, text_line_height, row)
             pdf.ln()
 
+    for k in sorted(cpps.keys()):
+        cpp = cpps[k]
+        pdf.add_page()
+
+        pdf.set_font("AnonymousPro", "B", size=14)
+        topic_link = pdf.add_link()
+        pdf.set_link(topic_link)
+        topic_text = k
+        links[topic_text] = topic_link
+        pdf.start_section(topic_text)
+        pdf.cell(0, section_line_height, topic_text)
+        pdf.ln()
+
+        for row in cpp:
+            pdf.set_font("AnonymousPro", size=10)
+            pdf.cell(0, section_line_height, row)
+            pdf.ln()
+    
+
     pdf.output('./r2027.pdf')
 
 
@@ -264,20 +283,26 @@ def read_doc(file_path):
 
 def scan_docs(folder):
     docs = {}
+    cpps = {}
     folder_path = Path(folder) 
     try:
         if folder_path.is_dir():
             for entry in folder_path.iterdir():
                 if entry.is_dir():
-                    dir_docs = scan_docs(entry) # Prints the full Path object
+                    dir_docs, dir_cpps = scan_docs(entry) # Prints the full Path object
                     docs.update(dir_docs)
+                    cpps.update(dir_cpps)
                 else:
                     if entry.suffix == '.md':
                         doc = read_doc(entry)
                         docs[entry.name] = doc
+                    if entry.suffix == '.cpp':
+                        cpp = read_doc(entry)
+                        cpps[entry.name] = cpp
+
     except Exception as e:
         print(f"An unexpected error occurred: {e}")
-    return docs
+    return docs, cpps
 
 
 def test_get_line_parts():
@@ -307,6 +332,6 @@ def test_get_line_parts():
 
 
 test_get_line_parts()
-docs = scan_docs('./docs')
+docs, cpps = scan_docs('./')
 #gen_anki(docs)
-gen_pdf(docs)
+gen_pdf(docs, cpps)
