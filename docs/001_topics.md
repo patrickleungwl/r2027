@@ -20,6 +20,7 @@ rate throttles
 ## todo
 
 1. shared memory reader/writer
+2. least recently used cache
 3. rate throttler
 4. tzcnt, lzcnt on bit patterns
 5. boost intrusive linked list, nodes from pre-allocated memory pool

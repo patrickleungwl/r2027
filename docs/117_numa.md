@@ -71,6 +71,25 @@ counts how many memory access go to remote node.
 Want as low as possible.
 
 
+## problem scenario
+
+If a process is 40% slower than same process on another twin box- 
+what's the problem.
+
+NUMA placement.  A process can be pinned to socket 0 but the memory 
+was allocated on socket 1 (another NUMA node)- so every memory read 
+misses- and remote memory access is 2x slower.  
+
+To see how much of a process's memory sits on each node. 
+If the process runs on node 0 but the memory comes from node 1, 
+this would prove it.
+
+    numastat -p <pid> 
+
+The fix is to start with binding both cpu and memory to the same node.
+
+    numactrl --cpunodebind=0 --membind=0 my_process
+
 
 ## memory timings
 

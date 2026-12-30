@@ -66,7 +66,18 @@ Can also use taskset command to pin a process from the command line
     taskset --cpu-list 0-3 command
 
 
-### optimally
+## turn off cpu 
+
+to turn off cpu21
+
+    echo 0 > /sys/devices/system/cpu/cpu21/online
+
+to turn off all virtual (hyperthreading) cpu
+
+    echo off > /sys/devices/system/cpu/smt/control 
+
+
+## optimally
 
 pin, allocate, touch
 
@@ -85,6 +96,22 @@ vDSO, the *virtual Dynamic Shared Object*.
 
 This vDSO library contains user-space implementations of those handy less-risky
 syscalls.
+
+At process startup, the kernel maps a read-only data page (known as the vvar page)
+into the process' own memory- and keeps it updated with a base time, a base TSC
+(timestamp counter), and a scale factor.  The rdtsc (read-timestamp counter)
+function calcs base-time + (tsc_now - base_tsc) x scale. 
+
+This vvar page is really a read-only shared-memory into the kernel's page. 
+
+There is also a sequence lock (a flag) to make the function fallback to a real
+system-call if the kernel is in the middle of an update. 
+
+
+### std::chrono::steady_clock::now()
+
+steady_clock makes the same call via clock_gettime into TSC- and handles the 
+calc scale/time conversions.  This call is also fat at around 20ns. 
 
 
 
