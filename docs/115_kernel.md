@@ -43,6 +43,37 @@ A function call is a few cycles.
 A getpid() is 300-1000 cycles.
 A read() could be a few thousand cycles.
 
+The scheduler can also run thread on another core- with cold L1/L2 caches. 
+This is called thread migration.
+On another NUMA socket- which means it'd need to fetch data across NUMA nodes. 
+
+## cpu pinning
+
+    cpu_set_t set;          // bit mask of cpus the thread can use
+    CPU_ZERO(&set);         // clear out the mask
+    CPU_SET(2, &set);       // allow logical cpu 2 only
+    int err = sched_setaffinity(0, sizeof(set), &set); // 0=self
+
+On hyperthreading chips, logical cpus are virtual cpus. 
+On 8 core Xeon with HT on, logical cpu 0 and logical cpu 8 share 
+physical core 0 and its L1/L2 caches. 
+
+With HT off, there is only logical cpus 0-7.  
+
+Can also use taskset command to pin a process from the command line
+
+    taskset -c 2 command
+    taskset --cpu-list 0-3 command
+
+
+### optimally
+
+pin, allocate, touch
+
+
+
+
+
 ---
 ## user cheats
 

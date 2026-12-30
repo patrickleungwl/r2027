@@ -1,9 +1,11 @@
 # topics
 
+memory gap          cache lines     locality
+coherence/MESI      false sharing   TLB pages
+NUMA                pinning         measuring
 alignment           lambdas         closures
-measuring           std::queue      tree bfs
+kernel              std::queue      tree bfs
 valgrind            tree dfs        ring buffer
-kernel
 infiniband
 intrusive linked list
 rate throttles
