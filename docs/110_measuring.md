@@ -8,7 +8,14 @@ user space.
     auto t0 = std::chrono::steady_clock::now();
     // do work here
     auto t1 = std::chrono::steady_clock::now();
-    auto dur = std::chrono::duration<double, std::nano>(t1 - t0).count();
+
+    auto d1_us = std::chrono::duration_cast<std::chrono::microseconds>(t1-t0);
+    auto d2_us = std::chrono::duration<double, std::chrono::microseconds>(t1-t0);
+
+    std::cout << d1_us.count() << '\n';
+    std::cout << d2_us.count() << '\n';
+
+
 
 ## p99
 

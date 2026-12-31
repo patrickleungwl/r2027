@@ -33,7 +33,7 @@ Now user and kernel modes have separate memory page tables.
 ## cache pollution
 
 The kernel code and data are now in L1/L2 cache.  To re-enter user code space,
-the CPU mustreload code/data into L1/L2 cache. 
+the CPU must reload code/data into L1/L2 cache. 
 
 ## scheduling
 
@@ -80,8 +80,6 @@ to turn off all virtual (hyperthreading) cpu
 ## optimally
 
 pin, allocate, touch
-
-
 
 
 
